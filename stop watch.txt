@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stopwatch</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #222;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            text-align: center;
+        }
+
+        #display {
+            font-size: 4rem;
+            margin: 20px 0;
+        }
+
+        .buttons button {
+            font-size: 1.2rem;
+            margin: 5px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background: #444;
+            color: white;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+
+        #laps {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+
+        #laps li {
+            background: #333;
+            margin: 5px;
+            padding: 8px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Stopwatch</h1>
+
+        <div id="display">00:00:00</div>
+
+        <div class="buttons">
+            <button onclick="start()">Start</button>
+            <button onclick="pause()">Pause</button>
+            <button onclick="reset()">Reset</button>
+            <button onclick="recordLap()">Lap</button>
+        </div>
+
+        <ul id="laps"></ul>
+    </div>
+
+    <script>
+        let startTime = 0;
+        let elapsedTime = 0;
+        let timerInterval;
+
+        const display = document.getElementById("display");
+        const lapsList = document.getElementById("laps");
+
+        function start() {
+            startTime = Date.now() - elapsedTime;
+            timerInterval = setInterval(updateDisplay, 10);
+        }
+
+        function pause() {
+            clearInterval(timerInterval);
+            elapsedTime = Date.now() - startTime;
+        }
+
+        function reset() {
+            clearInterval(timerInterval);
+            startTime = 0;
+            elapsedTime = 0;
+            display.textContent = "00:00:00";
+            lapsList.innerHTML = "";
+        }
+
+        function updateDisplay() {
+            elapsedTime = Date.now() - startTime;
+
+            let milliseconds = Math.floor((elapsedTime % 1000) / 10);
+            let seconds = Math.floor((elapsedTime / 1000) % 60);
+            let minutes = Math.floor((elapsedTime / (1000 * 60)) % 60);
+
+            display.textContent =
+                `${pad(minutes)}:${pad(seconds)}:${pad(milliseconds)}`;
+        }
+
+        function pad(num) {
+            return num.toString().padStart(2, "0");
+        }
+
+        function recordLap() {
+            let li = document.createElement("li");
+            li.textContent = display.textContent;
+            lapsList.appendChild(li);
+        }
+    </script>
+
+</body>
+</html>
